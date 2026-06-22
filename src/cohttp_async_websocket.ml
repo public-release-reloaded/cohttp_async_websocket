@@ -497,11 +497,12 @@ module Client = struct
       uri
   ;;
 
-  module Request_ = Cohttp.Request.Make (Cohttp_async.Io)
-  module Response_ = Cohttp.Response.Make (Cohttp_async.Io)
+  module Request_ = Cohttp.Request.Make (Cohttp_async.Io.IO)
+  module Response_ = Cohttp.Response.Make (Cohttp_async.Io.IO)
 
-  let read_websocket_response (request : Request.t) reader =
-    match%map Response_.read reader with
+  let read_websocket_response (request : Request.t) (reader : Async_unix.Reader.t) =
+    let ic = Cohttp_async__Input_channel.create reader in
+    match%map Response_.read ic with
     | (`Eof | `Invalid _) as response ->
       error_s
         [%message

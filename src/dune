@@ -3,5 +3,6 @@
  (public_name cohttp_async_websocket)
  (libraries async async_ssl base64 cohttp cohttp-async core uri uri-sexp
    async_websocket)
+ (flags (:standard -alert -deprecated))
  (preprocess
   (pps ppx_jane)))
