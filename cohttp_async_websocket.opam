@@ -12,17 +12,17 @@ build: [
 ]
 depends: [
   "ocaml" {>= "5.5.0"}
-  "async"
-  "async_ssl"
-  "async_websocket"
-  "core"
-  "ppx_jane"
-  "base64"          {>= "3.4.0"}
+  "async" {>= "v0.18~" & < "v0.19~"}
+  "async_ssl" {>= "v0.18~" & < "v0.19~"}
+  "async_websocket" {>= "v0.18~" & < "v0.19~"}
+  "core" {>= "v0.18~" & < "v0.19~"}
+  "ppx_jane" {>= "v0.18~" & < "v0.19~"}
+  "base64" {>= "3.4.0"}
   "cohttp" {>= "6.2.1"}
-  "cohttp-async"    {>= "2.5.7" & < "3.0.0" | >= "5.1.1" & < "6.0.0"}
-  "dune"            {>= "3.17.0"}
+  "cohttp-async" {>= "2.5.7" & < "3.0.0" | >= "5.1.1" & < "6.0.0"}
+  "dune" {>= "3.17.0"}
   "uri" {>= "4.4.0"}
-  "uri-sexp"        {>= "3.0.0"}
+  "uri-sexp" {>= "3.0.0"}
 ]
 available: arch != "x86_32"
 synopsis: "Websocket library for use with cohttp and async"
